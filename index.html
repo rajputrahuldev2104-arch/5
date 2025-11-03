@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hygge Designs | Simple, Functional, Beautiful</title>
+    
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@1,400&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 3. Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'base': '#F8F7F4', // Soft, Warm White
+                        'text-primary': '#4A5568', // Soft Charcoal
+                        'accent': '#C06C5D', // Muted Clay / Terracotta
+                        'neutral': '#EAE0D5', // Pale Birch Wood Beige
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'], // Body text
+                        'heading': ['Nunito', 'sans-serif'], // Headlines
+                        'quote': ['Merriweather', 'serif'] // Testimonials
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Simple Masonry Grid Fallback */
+        /* Tailwind's `columns` utility is used for a simple, CSS-only masonry */
+        .masonry-grid {
+            columns: 1;
+            gap: 1.5rem; /* 24px */
+        }
+        @media (min-width: 640px) {
+            .masonry-grid { columns: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { columns: 3; }
+        }
+        /* Prevents items from breaking inside a column */
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem; /* 24px */
+        }
+    </style>
+</head>
+<body class="bg-base text-text-primary font-sans antialiased">
+
+    <!-- 1. Navbar / Header -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="font-heading text-2xl font-bold text-text-primary">Hygge.</a>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-text-primary hover:text-accent transition duration-200">Shop</a>
+                <a href="#" class="text-text-primary hover:text-accent transition duration-200">Learn</a>
+                <a href="#" class="text-text-primary hover:text-accent transition duration-200">Community</a>
+                <a href="#" class="text-text-primary hover:text-accent transition duration-200">Our Story</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-text-primary">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="h-screen min-h-[700px] flex justify-center text-center bg-cover bg-center">
+        <div class="max-w-2xl text-text-primary px-4 pt-48">
+            <h1 class="font-heading text-5xl md:text-7xl font-bold mb-4">
+                Beautiful design, taught simply.
+            </h1>
+            <p class="text-xl md:text-2xl mb-8">
+                Discover handcrafted furniture and learn the skills to make your own.
+            </p>
+            <div class="space-x-4">
+                <a href="#" class="bg-accent text-white font-medium py-3 px-6 rounded-lg shadow hover:bg-opacity-90 transition">
+                    Explore Designs
+                </a>
+                <a href="#" class="bg-base text-text-primary font-medium py-3 px-6 rounded-lg shadow hover:bg-neutral transition">
+                    Find a Tutorial
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Furniture Showcase Section 🪑 (The "Gallery") -->
+    <section class="py-24">
+        <div class="container mx-auto px-6">
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center space-x-4 sm:space-x-8 mb-12">
+                <a href="#" class="font-heading text-lg text-accent border-b-2 border-accent pb-1">Tables</a>
+                <a href="#" class="font-heading text-lg text-text-primary hover:text-accent transition">Chairs</a>
+                <a href="#" class="font-heading text-lg text-text-primary hover:text-accent transition">Storage</a>
+                <a href="#" class="font-heading text-lg text-text-primary hover:text-accent transition">Lighting</a>
+            </div>
+            
+            <!-- Masonry Grid -->
+            <div class="masonry-grid">
+                <!-- Card 1 -->
+                <div class="masonry-item rounded-lg overflow-hidden group relative">
+                    <img src="https://placehold.co/600x800/EAE0D5/4A5568?text=Oak+Dining+Table" alt="Oak Dining Table" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-base bg-opacity-90 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                        <h3 class="font-heading font-bold text-lg">The Arbor Table</h3>
+                        <span class="text-sm text-accent">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="masonry-item rounded-lg overflow-hidden group relative">
+                    <img src="https://placehold.co/600x600/EAE0D5/4A5568?text=Lounge+Chair" alt="Lounge Chair" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-base bg-opacity-90 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                        <h3 class="font-heading font-bold text-lg">The Klint Chair</h3>
+                        <span class="text-sm text-accent">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="masonry-item rounded-lg overflow-hidden group relative">
+                    <img src="https://placehold.co/600x700/EAE0D5/4A5568?text=Walnut+Shelves" alt="Walnut Shelves" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-base bg-opacity-90 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                        <h3 class="font-heading font-bold text-lg">Birch Bookshelf</h3>
+                        <span class="text-sm text-accent">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="masonry-item rounded-lg overflow-hidden group relative">
+                    <img src="https://placehold.co/600x850/EAE0D5/4A5568?text=Floor+Lamp" alt="Floor Lamp" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-base bg-opacity-90 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                        <h3 class="font-heading font-bold text-lg">Simple Floor Lamp</h3>
+                        <span class="text-sm text-accent">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="masonry-item rounded-lg overflow-hidden group relative">
+                    <img src="https://placehold.co/600x650/EAE0D5/4A5568?text=Sideboard" alt="Sideboard" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-base bg-opacity-90 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                        <h3 class="font-heading font-bold text-lg">Ash Sideboard</h3>
+                        <span class="text-sm text-accent">View Details</span>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="masonry-item rounded-lg overflow-hidden group relative">
+                    <img src="https://placehold.co/600x750/EAE0D5/4A5568?text=Woven+Stool" alt="Woven Stool" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-base bg-opacity-90 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                        <h3 class="font-heading font-bold text-lg">Woven Stool</h3>
+                        <span class="text-sm text-accent">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Teaching & Tutorials Section 🎥 (The "Studio") -->
+    <section class="py-24 bg-neutral">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-heading font-bold text-center mb-16">
+                The Studio: Learn With Us
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Tutorial Card 1 -->
+                <div class="bg-base p-4 rounded-lg shadow-sm overflow-hidden">
+                    <div class="relative mb-4">
+                        <img src="https://placehold.co/600x400/CCCCCC/4A5568?text=Video+Thumbnail" alt="Tutorial" class="w-full h-auto object-cover rounded-md">
+                        <button class="bookmark-btn absolute top-3 right-3 p-2 bg-white/50 rounded-full text-text-primary backdrop-blur-sm transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Build a Dovetail Joint</h3>
+                    <p class="text-sm text-gray-600 mb-4">Master this essential woodworking technique in under an hour.</p>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-accent h-1 rounded-full" style="width: 45%"></div>
+                    </div>
+                </div>
+                <!-- Tutorial Card 2 -->
+                <div class="bg-base p-4 rounded-lg shadow-sm overflow-hidden">
+                    <div class="relative mb-4">
+                        <img src="https://placehold.co/600x400/CCCCCC/4A5568?text=Video+Thumbnail" alt="Tutorial" class="w-full h-auto object-cover rounded-md">
+                        <button class="bookmark-btn absolute top-3 right-3 p-2 bg-white/50 rounded-full text-text-primary backdrop-blur-sm transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Choosing Sustainable Wood</h3>
+                    <p class="text-sm text-gray-600 mb-4">Learn about FSC-certified, reclaimed, and local wood sources.</p>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-accent h-1 rounded-full" style="width: 10%"></div>
+                    </div>
+                </div>
+                <!-- Tutorial Card 3 -->
+                <div class="bg-base p-4 rounded-lg shadow-sm overflow-hidden">
+                    <div class="relative mb-4">
+                        <img src="https://placehold.co/600x400/CCCCCC/4A5568?text=Video+Thumbnail" alt="Tutorial" class="w-full h-auto object-cover rounded-md">
+                        <button class="bookmark-btn absolute top-3 right-3 p-2 bg-white/50 rounded-full text-accent backdrop-blur-sm transition">
+                            <!-- Active state -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Hand-Tool Maintenance</h3>
+                    <p class="text-sm text-gray-600 mb-4">Keep your chisels, planes, and saws sharp and rust-free.</p>
+                    <div class="w-full bg-gray-200 rounded-full h-1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Trending / Popular Section 🔥 (The "Fika" Break) -->
+    <section class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-heading font-bold text-center mb-16">
+                This Week's Favorites
+            </h2>
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+                <!-- Featured Furniture -->
+                <div class="lg:w-2/3">
+                    <div class="bg-base rounded-lg shadow-sm p-6 h-full flex flex-col md:flex-row gap-6">
+                        <img src="https://placehold.co/800x600/EAE0D5/4A5568?text=Featured+Furniture" alt="Featured Furniture" class="md:w-1/2 w-full h-auto object-cover rounded-md">
+                        <div class="md:w-1/2 flex flex-col justify-center">
+                            <span class="text-sm text-accent mb-1">Featured Design</span>
+                            <h3 class="font-heading text-2xl font-bold mb-3">The Fika Armchair</h3>
+                            <p class="text-sm text-gray-600 mb-4">A perfect balance of comfort and minimalist form, wrapped in natural wool.</p>
+                            <a href="#" class="text-accent font-medium">Shop Now &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Tutorials -->
+                <div class="lg:w-1/3 flex flex-col gap-8">
+                    <!-- Tutorial 1 -->
+                    <div class="bg-base rounded-lg shadow-sm p-4 h-full flex gap-4">
+                        <img src="https://placehold.co/400x400/EAE0D5/4A5568?text=Tutorial" alt="Top Tutorial" class="w-1/3 h-auto object-cover rounded-md">
+                        <div class="w-2/3">
+                            <span class="text-sm text-accent mb-1">Popular</span>
+                            <h3 class="font-heading text-lg font-bold">Natural Oil Finishes</h3>
+                            <a href="#" class="text-sm text-accent font-medium">Watch</a>
+                        </div>
+                    </div>
+                    <!-- Tutorial 2 -->
+                    <div class="bg-base rounded-lg shadow-sm p-4 h-full flex gap-4">
+                        <img src="https://placehold.co/400x400/EAE0D5/4A5568?text=Tutorial" alt="Top Tutorial" class="w-1/3 h-auto object-cover rounded-md">
+                        <div class="w-2/3">
+                            <span class="text-sm text-accent mb-1">New</span>
+                            <h3 class="font-heading text-lg font-bold">Simple Box Making</h3>
+                            <a href="#" class="text-sm text-accent font-medium">Watch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. About / Mission Section 🪵 (Our "Philosophy") -->
+    <section class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Image -->
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/800x600/C06C5D/F8F7F4?text=Smiling+Artisan" alt="Smiling carpenter" class="rounded-lg shadow-lg w-full h-auto object-cover">
+                </div>
+                <!-- Text -->
+                <div class="md:w-1/2">
+                    <h2 class="font-heading text-4xl font-bold mb-6">
+                        Simple, Functional, Beautiful.
+                    </h2>
+                    <p class="text-lg leading-relaxed text-gray-600">
+                        We believe in clean design, sustainable materials, and the joy of making. Our platform connects you with artisans and tutorials that share these core values. We're here to help you find or create pieces you'll love for a lifetime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Testimonials / Reviews 💬 -->
+    <section class="py-24 bg-neutral">
+        <div class="container mx-auto px-6 max-w-3xl text-center">
+            <!-- 5-Star Rating -->
+            <div class="flex justify-center text-accent mb-4">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27l6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73-1.64 7.03L12 17.27z"></path></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27l6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73-1.64 7.03L12 17.27z"></path></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27l6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73-1.64 7.03L12 17.27z"></path></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27l6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73-1.64 7.03L12 17.27z"></path></svg>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27l6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73-1.64 7.03L12 17.27z"></path></svg>
+            </div>
+            <!-- Quote -->
+            <p class="font-quote italic text-3xl mb-6">
+                "This is more than a store; it's a community. The quality of the furniture is incredible, and the tutorials have genuinely given me a new, fulfilling hobby."
+            </p>
+            <!-- Attribution -->
+            <p class="font-medium text-text-primary">
+                — Alex, Home Designer
+            </p>
+        </div>
+    </section>
+
+    <!-- 8. Newsletter Signup / Join Section 📩 -->
+    <section class="py-24">
+        <div class="container mx-auto px-6 text-center max-w-2xl">
+            <h2 class="font-heading text-3xl font-bold mb-4">
+                Join our cozy community
+            </h2>
+            <p class="text-gray-600 mb-8">
+                Get weekly inspiration, new projects, and a 10% off coupon for your first purchase.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                <input type="email" placeholder="Your email address" class="flex-grow p-3 rounded-lg border border-neutral focus:ring-2 focus:ring-accent focus:border-accent focus:outline-none" required>
+                <button type="submit" class="bg-accent text-white font-medium py-3 px-6 rounded-lg shadow hover:bg-opacity-90 transition">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="py-16 bg-base border-t border-neutral">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Column 1: Logo & Mission -->
+                <div>
+                    <a href="#" class="font-heading text-2xl font-bold text-text-primary mb-4 block">Hygge.</a>
+                    <p class="text-sm text-gray-600">Simple, functional, and beautiful design for a cozier life.</p>
+                </div>
+                <!-- Column 2: Help -->
+                <div>
+                    <h4 class="font-heading font-bold mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">FAQ</a></li>
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Contact Us</a></li>
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Accessibility</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Company -->
+                <div>
+                    <h4 class="font-heading font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Our Story</a></li>
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Community</a></li>
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Careers</a></li>
+                        <li><a href="#" class="text-sm text-gray-600 hover:text-accent">Press</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Connect -->
+                <div>
+                    <h4 class="font-heading font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-accent">
+                            <!-- Pinterest Icon -->
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8.5 16.5c-.28 0-.5-.22-.5-.5v-5c0-.28.22-.5.5-.5s.5.22.5.5v5c0 .28-.22.5-.5.5zM12 16.5c-.28 0-.5-.22-.5-.5v-5c0-.28.22-.5.5-.5s.5.22.5.5v5c0 .28-.22.5-.5.5zM15.5 16.5c-.28 0-.5-.22-.5-.5v-5c0-.28.22-.5.5-.5s.5.22.5.5v5c0 .28-.22.5-.5.5z"/></svg> <!-- Placeholder, simple line art icon -->
+                        </a>
+                        <a href="#" class="text-gray-500 hover:text-accent">
+                            <!-- Instagram Icon -->
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v6h-2zm0 8h2v2h-2z"/></svg> <!-- Placeholder, simple line art icon -->
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Bar -->
+            <div class="border-t border-neutral pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2025 Hygge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back-to-Top Button -->
+    <a href="#" id="to-top" class="fixed bottom-6 right-6 bg-accent text-white p-3 rounded-full shadow-lg hover:bg-opacity-90 transition-opacity duration-300 opacity-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </a>
+    
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Sticky Navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-base', 'shadow-md');
+                } else {
+                    navbar.classList.remove('bg-base', 'shadow-md');
+                }
+            });
+
+            // 2. Back-to-Top Button
+            const toTopBtn = document.getElementById('to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    toTopBtn.classList.remove('opacity-0');
+                    toTopBtn.classList.add('opacity-100');
+                } else {
+                    toTopBtn.classList.remove('opacity-100');
+                    toTopBtn.classList.add('opacity-0');
+                }
+            });
+
+            // 3. Bookmark Toggle
+            document.querySelectorAll('.bookmark-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Toggle text color
+                    button.classList.toggle('text-accent');
+                    button.classList.toggle('text-text-primary');
+                    
+                    // Toggle SVG fill
+                    const svg = button.querySelector('svg');
+                    if (button.classList.contains('text-accent')) {
+                        svg.setAttribute('fill', 'currentColor');
+                        svg.innerHTML = '<path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>';
+                    } else {
+                        svg.setAttribute('fill', 'none');
+                        svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
